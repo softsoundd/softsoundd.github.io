@@ -14,7 +14,7 @@ Mirror's Edge is mostly a blinding white city broken up by bold, saturated colou
 
 Faithful Luma is a set of modified shaders that drop in over the game's existing shaders. It leaves the game's look alone and only steps in where the original shaders throw information away. That means the highlights, the deepest blacks, the way the auto exposure settles, and what gets to bloom. Everything else - the colour grade, the gamma, the colour curves - is exactly as shipped, so below the highlights you're looking at the original image.
 
-## What goes wrong in the original shaders
+## What happens in the original shaders
 
 The original tone mapper clips each channel at display white, the brightest value your screen can show. When a colour gets bright enough, one channel hits that ceiling before the others and the mix between them shifts. Colours like bright orange drifts toward yellow on its way to white, blue sky drifts toward cyan, and anything brighter than white turns into the same flat white. Bloom has a similar problem where it kicks in when any single channel goes over its threshold, so a strongly coloured surface counts as bright even when it isn't and starts glowing like a lamp (Chapter 6 factory railings!).
 
@@ -28,7 +28,7 @@ The picture also never quite reaches black. A safety check in the engine's shade
 | ----------------- | ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
 | Highlights        | Hard clip at white, so bright<br>colours flatten and drift in hue               | Untouched up to the highlights,<br>then a soft roll-off to white that<br>keeps texture and hue      |
 | Whites            | Warm sunlit surfaces blow<br>out to flat white                                  | The light keeps its tint, going<br>white only when genuinely hot                                    |
-| Black floor       | Bottoms out at `#020202`                                                        | True black, fixed at the cause                                                                      |
+| Black floor       | Bottoms out at `#020202`                                                        | True black                                                                                          |
 | Auto exposure     | Stops short of its target,<br>and where it lands depends<br>on history and frame rate | Same metering and per-level<br>range, settling the same way<br>every time                     |
 | Bloom             | Any single bright channel<br>blooms, so painted objects glow                    | Only light brighter than white<br>blooms, in its own colour, so<br>only real light sources glow     |
 | Grade and curves  | Per-channel midtone grade,<br>gamma and colour curves                           | Untouched                                                                                           |
